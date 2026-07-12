@@ -1,0 +1,27 @@
+<div class="contenedor">
+  <h2>Plano del Fraccionamiento</h2>
+
+  <div class="mapa">
+    <div
+      *ngFor="let casa of casas"
+      [class]="obtenerClaseCasa(casa.aportacion)"
+      [title]="'Casa ' + casa.numeroCasa + ' - ' + casa.aportacion"
+      (click)="seleccionarCasa(casa)"
+    >
+      {{ casa.numeroCasa }}
+    </div>
+  </div>
+
+  <div class="leyenda">
+    <div><span class="color pagado"></span> Pagado</div>
+    <div><span class="color pendiente"></span> Pendiente</div>
+    <div><span class="color sin-registro"></span> Sin registro</div>
+  </div>
+
+  <div class="detalle" *ngIf="casaSeleccionada">
+    <h3>Casa {{ casaSeleccionada.direccion }}</h3>
+    <p>Propietario: {{ casaSeleccionada.nombre }}</p>
+    <p>Estado: {{ casaSeleccionada.aportacion| titlecase }}</p>
+    <p>Último pago: {{ casaSeleccionada.mesPago }}</p>
+  </div>
+</div>

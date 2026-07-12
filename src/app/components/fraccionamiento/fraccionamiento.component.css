@@ -1,0 +1,76 @@
+.contenedor {
+  text-align: center;
+  padding: 20px;
+}
+
+.mapa {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 4px;
+  max-width: 800px;
+  margin: 20px auto;
+}
+
+.casa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.casa:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 5px #999;
+}
+
+.casa.pagado {
+  background-color: #4caf50; /* verde */
+}
+
+.casa.pendiente {
+  background-color: #f44336; /* rojo */
+}
+
+.casa.sin-registro {
+  background-color: #9e9e9e; /* gris */
+}
+
+.leyenda {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+
+  .color {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    margin-right: 6px;
+    border-radius: 4px;
+  }
+
+  .pagado {
+    background-color: #4caf50;
+  }
+
+  .pendiente {
+    background-color: #f44336;
+  }
+
+  .sin-registro {
+    background-color: #9e9e9e;
+  }
+}
+
+.detalle {
+  width: 30%;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 1rem;
+}
